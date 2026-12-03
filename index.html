@@ -13,6 +13,577 @@
   <meta name="twitter:title" content="تذكرني في دعائك" />
   <meta name="twitter:description" content="صندوق الأدعية اليومي بظهر الغيب لأخينا في المجموعة — تأمين الملائكة." />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --emerald-deep: #04241e;
+      --emerald-mid: #083b31;
+      --emerald-rich: #0c4d40;
+      --gold-antique: #d4af37;
+      --gold-bright: #f3d27a;
+      --gold-dark: #9a771c;
+      --parchment-light: #fbf5e6;
+      --parchment-mid: #f2e4c4;
+      --ink-calligraphy: #182b24;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      color: #f8f2e2;
+      background-color: var(--emerald-deep);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 82%, rgba(20, 125, 104, 0.24), transparent 48%),
+        linear-gradient(155deg, #031d18 0%, #07362d 48%, #04241e 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.12;
+      background-image:
+        repeating-linear-gradient(30deg, rgba(212, 175, 55, 0.45) 0px, rgba(212, 175, 55, 0.45) 1px, transparent 1px, transparent 44px),
+        repeating-linear-gradient(-30deg, rgba(212, 175, 55, 0.45) 0px, rgba(212, 175, 55, 0.45) 1px, transparent 1px, transparent 44px),
+        repeating-linear-gradient(90deg, rgba(243, 210, 122, 0.25) 0px, rgba(243, 210, 122, 0.25) 1px, transparent 1px, transparent 44px);
+    }
+
+    .app-layer { position: relative; z-index: 1; }
+    .font-calligraphy { font-family: 'Amiri', serif; }
+    .font-ui { font-family: 'Cairo', sans-serif; }
+
+    .parchment-card {
+      background: linear-gradient(165deg, #fdf8ec 0%, #f6ebd1 52%, #eddcb7 100%);
+      color: var(--ink-calligraphy);
+      border: 2px solid rgba(212, 175, 55, 0.85);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 0 6px rgba(212, 175, 55, 0.14),
+        inset 0 0 36px rgba(154, 119, 28, 0.16);
+      position: relative;
+    }
+
+    .parchment-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(154, 119, 28, 0.42);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .emerald-panel {
+      background: linear-gradient(155deg, rgba(7, 52, 43, 0.88), rgba(4, 31, 26, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(10px);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f3d27a 0%, #d4af37 52%, #a67c1e 100%);
+      color: #05231d;
+      font-weight: 800;
+      border: 1px solid rgba(255, 241, 194, 0.65);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      filter: brightness(1.04);
+    }
+
+    .emerald-btn {
+      background: rgba(11, 72, 60, 0.78);
+      color: #f7ebd0;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .emerald-btn:hover {
+      background: rgba(16, 98, 82, 0.92);
+      border-color: rgba(243, 210, 122, 0.72);
+      transform: translateY(-1px);
+    }
+
+    .treasure-box-wrapper {
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .treasure-box-wrapper:hover { transform: translateY(-6px) scale(1.02); }
+    .treasure-box-wrapper:hover .box-glow { opacity: 0.95; transform: scale(1.08); }
+
+    .box-glow {
+      position: absolute;
+      inset: -18px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(243, 210, 122, 0.34) 0%, rgba(212, 175, 55, 0.08) 55%, transparent 75%);
+      opacity: 0.65;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+
+    @keyframes boxBurst {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.09) rotate(-1.5deg); }
+      70% { transform: scale(0.96) rotate(1.5deg); }
+      100% { transform: scale(1.14); opacity: 0; }
+    }
+
+    .box-opening { animation: boxBurst 0.42s ease-out forwards; }
+
+    @keyframes cardReveal {
+      0% { opacity: 0; transform: translateY(22px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-card-reveal { animation: cardReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fff6cf 0%, #f3d27a 55%, #d4af37 100%);
+      box-shadow: 0 0 10px rgba(243, 210, 122, 0.9);
+      animation: sparkleFly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -80px)) scale(1.35); }
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9500;
+      max-width: min(92vw, 520px);
+      width: max-content;
+    }
+  </style>
+</head>
+
+<body class="font-ui selection:bg-amber-400/30 selection:text-amber-100">
+  <div class="app-layer min-h-screen flex flex-col">
+    <header class="w-full border-b border-amber-400/25 bg-[#04211b]/85 backdrop-blur-md sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="showHomeBoxView()"
+            class="w-11 h-11 rounded-2xl gold-btn flex items-center justify-center text-xl shrink-0 cursor-pointer"
+            title="العودة إلى صندوق اليوم"
+          >
+            ✦
+          </button>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-calligraphy text-2xl sm:text-3xl font-bold text-amber-200 leading-none">
+                تذكرني في دعائك
+              </h1>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-900/90 text-amber-200 border border-amber-400/35 font-semibold">
+                تأمين الملائكة
+              </span>
+            </div>
+            <p id="headerDateBadge" class="text-xs text-emerald-100/80 mt-1"></p>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-2" aria-label="القائمة الرئيسية">
+          <button
+            type="button"
+            onclick="syncNamesFromGoogleSheet(true)"
+            class="emerald-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🔄</span>
+            <span>تحديث البيانات</span>
+          </button>
+
+          <button
+            type="button"
+            id="soundToggleBtn"
+            onclick="toggleSoundSetting()"
+            class="emerald-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+          >
+            <span id="soundIcon">🔔</span>
+            <span id="soundLabel">النغمة مفعلة</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openReminderModal()"
+            class="emerald-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>⏰</span>
+            <span>أوقات التنبيه</span>
+            <span id="headerReminderTimes" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/35">
+              ٠٧:٠٠ ص • ٠٣:٠٠ م
+            </span>
+          </button>
+
+          <div class="relative" id="adminDropdownWrapper">
+            <button
+              type="button"
+              id="adminMenuBtn"
+              onclick="toggleAdminDropdown(event)"
+              aria-expanded="false"
+              class="gold-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>🛡️</span>
+              <span>إدارة المشرف</span>
+              <span id="headerNamesCountBadge" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#04241e]/25 text-[#04241e]">
+                ١٦
+              </span>
+              <span class="text-xs">▾</span>
+            </button>
+
+            <div
+              id="adminDropdownMenu"
+              class="hidden absolute left-0 mt-2 w-64 rounded-2xl bg-[#052922] border border-amber-400/50 shadow-2xl p-2 z-50"
+            >
+              <button
+                type="button"
+                onclick="openPasswordModalFromMenu()"
+                class="w-full text-right px-3.5 py-2.5 rounded-xl hover:bg-emerald-900/80 text-amber-100 text-sm font-bold flex items-center justify-between gap-2 transition cursor-pointer"
+              >
+                <span class="flex items-center gap-2">
+                  <span>🔑</span>
+                  <span>Pass</span>
+                </span>
+                <span class="text-[11px] text-amber-300/80">دخول الصلاحيات</span>
+              </button>
+
+              <div class="my-1 border-t border-amber-400/15"></div>
+
+              <button
+                type="button"
+                onclick="openFeedbackModalFromMenu()"
+                class="w-full text-right px-3.5 py-2.5 rounded-xl hover:bg-emerald-900/80 text-amber-100 text-sm font-bold flex items-center justify-between gap-2 transition cursor-pointer"
+              >
+                <span class="flex items-center gap-2">
+                  <span>🛠️</span>
+                  <span>كيف يمكن تطوير التطبيق</span>
+                </span>
+                <span class="text-[11px] text-emerald-200/80">Sheet 2</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 sm:py-12 flex flex-col items-center justify-center">
+      <section id="closedBoxSection" class="w-full flex flex-col items-center justify-center py-6 text-center">
+        <div
+          id="prayerTreasureBox"
+          role="button"
+          tabindex="0"
+          aria-label="اضغط على الصندوق لفتح دعاء اليوم"
+          onclick="openPrayerBox(event)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPrayerBox(event);}"
+          class="treasure-box-wrapper animate-float relative flex flex-col items-center justify-center p-6 sm:p-8 select-none focus:outline-none"
+        >
+          <div class="box-glow"></div>
+          <svg
+            viewBox="0 0 280 230"
+            class="w-56 sm:w-72 h-auto drop-shadow-[0_22px_35px_rgba(0,0,0,0.65)] relative z-10"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="lidGrad" x1="20" y1="20" x2="260" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0e5a4b" />
+                <stop offset="50%" stop-color="#073d32" />
+                <stop offset="100%" stop-color="#04251e" />
+              </linearGradient>
+              <linearGradient id="baseGrad" x1="30" y1="100" x2="250" y2="210" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0a493c" />
+                <stop offset="55%" stop-color="#063229" />
+                <stop offset="100%" stop-color="#031e18" />
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="0" y1="0" x2="280" y2="230" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f9df8c" />
+                <stop offset="48%" stop-color="#d4af37" />
+                <stop offset="100%" stop-color="#8d6514" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="140" cy="214" rx="106" ry="12" fill="rgba(0,0,0,0.45)" />
+            <rect x="34" y="102" width="212" height="102" rx="18" fill="url(#baseGrad)" stroke="url(#goldTrim)" stroke-width="3.5" />
+            <rect x="48" y="115" width="184" height="76" rx="12" stroke="rgba(243,210,122,0.42)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <rect x="66" y="102" width="14" height="102" fill="url(#goldTrim)" opacity="0.92" />
+            <rect x="200" y="102" width="14" height="102" fill="url(#goldTrim)" opacity="0.92" />
+            <path
+              d="M24 102 C24 52, 72 28, 140 28 C208 28, 256 52, 256 102 Z"
+              fill="url(#lidGrad)"
+              stroke="url(#goldTrim)"
+              stroke-width="3.5"
+            />
+            <path
+              d="M66 102 C66 60, 98 36, 140 36 C182 36, 214 60, 214 102"
+              stroke="url(#goldTrim)"
+              stroke-width="8"
+              fill="none"
+              opacity="0.88"
+            />
+            <g transform="translate(140, 68)">
+              <polygon
+                points="0,-18 5,-6 18,-6 8,2 12,15 0,7 -12,15 -8,2 -18,-6 -5,-6"
+                fill="url(#goldTrim)"
+              />
+              <circle cx="0" cy="0" r="4" fill="#063229" />
+            </g>
+            <rect x="122" y="88" width="36" height="42" rx="9" fill="url(#goldTrim)" stroke="#fff0b8" stroke-width="1.5" />
+            <circle cx="140" cy="105" r="5.5" fill="#04241e" />
+            <path d="M138.5 108 L141.5 108 L142.5 120 L137.5 120 Z" fill="#04241e" />
+          </svg>
+
+          <div class="mt-4 px-5 py-2.5 rounded-full bg-emerald-950/85 border border-amber-400/55 shadow-lg">
+            <span class="font-calligraphy text-xl sm:text-2xl font-bold text-amber-200">
+              اضغط على الصندوق لفتح دعاء اليوم
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section id="prayerCardSection" class="hidden w-full space-y-6">
+        <article id="printablePrayerCard" class="parchment-card rounded-3xl p-5 sm:p-8 md:p-10">
+          <div class="text-center border-b border-amber-800/25 pb-5 mb-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-950/10 border border-amber-800/30 text-emerald-950 text-xs sm:text-sm font-bold mb-2">
+              <span>✦</span>
+              <span id="cardDateLabel"></span>
+              <span>✦</span>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-emerald-900/90 mt-1">
+              دعاء بظهر الغيب لأخينا في المجموعة
+            </p>
+            <h2 id="dailyRecipientName" class="font-calligraphy text-4xl sm:text-5xl font-bold text-emerald-950 mt-1 leading-snug">
+              أحمد بكري
+            </h2>
+            <p id="dataSourceNote" class="text-xs text-amber-900/80 font-semibold mt-2"></p>
+          </div>
+
+          <div id="sixPrayersList" class="space-y-4"></div>
+
+          <div class="mt-7 pt-4 border-t border-amber-800/25 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-emerald-950/85 font-bold">
+            <span>تذكرني في دعائك • تأمين الملائكة</span>
+            <span>اللهم تقبّل منا ومنكم صالح الأعمال</span>
+          </div>
+        </article>
+
+        <div class="emerald-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+            <div class="space-y-2 text-center md:text-right">
+              <div class="inline-flex items-center gap-2 text-amber-300 text-xs font-bold">
+                <span>🤲</span>
+                <span>فضل الدعاء بظهر الغيب وتأمين الملائكة</span>
+              </div>
+              <p class="font-calligraphy text-xl sm:text-2xl text-amber-50 leading-relaxed">
+                «دَعْوَةُ الْمَرْءِ الْمُسْلِمِ لِأَخِيهِ بِظَهْرِ الْغَيْبِ مُسْتَجَابَةٌ، عِنْدَ رَأْسِهِ مَلَكٌ مُوَكَّلٌ، كُلَّمَا دَعَا لِأَخِيهِ بِخَيْرٍ قَالَ الْمَلَكُ الْمُوَكَّلُ بِهِ: آمِينَ وَلَكَ بِمِثْلٍ»
+              </p>
+              <p class="text-xs text-emerald-100/75">
+                رواه مسلم — كلما أمّنت لأخيك في هذه المجموعة، أمّن الملك ودعا لك بمثل ما دعوت له.
+              </p>
+            </div>
+
+            <div class="flex flex-col items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="incrementAmenCounter(event)"
+                class="gold-btn px-6 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2.5 cursor-pointer"
+              >
+                <span>🤲</span>
+                <span>اللهم آمين</span>
+              </button>
+              <div class="text-xs text-amber-200/90 font-bold">
+                مجموع التأمين اليوم: <span id="amenCountValue" class="text-amber-300 text-sm">٠</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onclick="downloadPrayerCardImage()"
+            class="gold-btn px-5 py-3 rounded-2xl text-sm flex items-center gap-2 cursor-pointer"
+          >
+            <span>🖼️</span>
+            <span>تحميل الدعاء</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="sharePrayerCard()"
+            class="emerald-btn px-5 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 cursor-pointer"
+          >
+            <span>📤</span>
+            <span>إرساله إلى</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="showHomeBoxView()"
+            class="emerald-btn px-5 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 cursor-pointer"
+          >
+            <span>📦</span>
+            <span>العودة للصندوق</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="w-full border-t border-amber-400/20 bg-[#031c17]/80 py-4 px-4 text-center text-xs text-emerald-100/75">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span>تطبيق «تذكرني في دعائك» — حملة الدعاء اليومي بظهر الغيب</span>
+        <span id="footerCycleStatus"></span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="reminderModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="emerald-panel rounded-3xl max-w-lg w-full p-6 space-y-5 border border-amber-400/45">
+      <div class="flex items-center justify-between border-b border-amber-400/20 pb-3">
+        <h3 class="text-lg sm:text-xl font-extrabold text-amber-200 flex items-center gap-2">
+          <span>⏰</span>
+          <span>أوقات التنبيه اليومية الدائمة</span>
+        </h3>
+        <button type="button" onclick="closeModal('reminderModal')" class="text-emerald-100/75 hover:text-amber-200 text-xl font-bold px-2 cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
+        التنبيه اليومي مفعّل دائماً للمستخدم؛ يمكنك تعديل الموعدين الافتراضيين (<span class="text-amber-200 font-bold">07:00</span> صباحاً و<span class="text-amber-200 font-bold">15:00</span> عصراً / ٣:٠٠ م) ثم حفظهما وتحميل ملف التقويم (<span class="text-amber-200 font-bold">.ics</span>) لإضافته إلى منبه هاتفك.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-emerald-950/75 border border-amber-400/25 space-y-2">
+          <label for="reminderTime1Input" class="block text-xs font-bold text-amber-200">الموعد الأول (الافتراضي ٠٧:٠٠ ص)</label>
+          <input type="time" id="reminderTime1Input" value="07:00" class="w-full rounded-xl bg-[#04241e] border border-amber-400/40 px-3 py-2.5 text-amber-100 font-bold focus:outline-none focus:border-amber-300" />
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-950/75 border border-amber-400/25 space-y-2">
+          <label for="reminderTime2Input" class="block text-xs font-bold text-amber-200">الموعد الثاني (الافتراضي ٠٣:٠٠ م)</label>
+          <input type="time" id="reminderTime2Input" value="15:00" class="w-full rounded-xl bg-[#04241e] border border-amber-400/40 px-3 py-2.5 text-amber-100 font-bold focus:outline-none focus:border-amber-300" />
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeModal('reminderModal')" class="emerald-btn px-4 py-2.5 rounded-xl text-sm font-bold cursor-pointer">إغلاق</button>
+        <button type="button" onclick="saveAndDownloadReminderICS()" class="gold-btn px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 cursor-pointer">
+          <span>📅</span>
+          <span>حفظ وتحميل ملف التنبيه (.ics)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="passwordModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="emerald-panel rounded-3xl max-w-md w-full p-6 space-y-5 border border-amber-400/45">
+      <div class="flex items-center justify-between border-b border-amber-400/20 pb-3">
+        <h3 class="text-lg sm:text-xl font-extrabold text-amber-200 flex items-center gap-2">
+          <span>🔑</span>
+          <span>Pass — التحقق من الصلاحية</span>
+        </h3>
+        <button type="button" onclick="closeModal('passwordModal')" class="text-emerald-100/75 hover:text-amber-200 text-xl font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
+        أدخل كلمة المرور المخصصة لصلاحيتك: كلمة مرور <span class="text-amber-200 font-bold">Super User</span> لإضافة الأسماء وتحديث قاعدة البيانات تلقائياً، أو كلمة مرور <span class="text-amber-200 font-bold">Admin</span> لكامل الصلاحيات العليا والدنيا.
+      </p>
+      <form onsubmit="submitPasswordAuth(event)" class="space-y-4">
+        <div>
+          <label for="rolePasswordInput" class="block text-xs font-bold text-amber-200 mb-1.5">كلمة المرور</label>
+          <input type="password" id="rolePasswordInput" required placeholder="أدخل كلمة المرور..." class="w-full rounded-xl bg-emerald-950/90 border border-amber-400/40 px-4 py-2.5 text-amber-100 focus:outline-none focus:border-amber-300" />
+        </div>
+        <p id="passwordErrorMsg" class="hidden text-xs text-rose-300 font-bold"></p>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('passwordModal')" class="emerald-btn px-4 py-2 rounded-xl text-sm font-bold cursor-pointer">إلغاء</button>
+          <button type="submit" class="gold-btn px-5 py-2 rounded-xl text-sm cursor-pointer">دخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="emerald-panel rounded-3xl max-w-2xl w-full p-6 space-y-5 border border-amber-400/50 my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/25 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🛡️</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-amber-200">لوحة إدارة المشرف</h3>
+          <span id="activeRoleBadge" class="text-xs px-3 py-0.5 rounded-full font-extrabold"></span>
+        </div>
+        <button type="button" onclick="logoutAndCloseAdminPanel()" class="emerald-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">خروج وإغلاق</button>
+      </div>
+
+      <div id="rolePermissionsBanner" class="p-3.5 rounded-2xl bg-emerald-950/80 border border-amber-400/30 text-xs text-emerald-100/90 leading-relaxed"></div>
+
+      <div class="p-4 rounded-2xl bg-emerald-950/75 border border-amber-400/25 space-y-3">
+        <div class="flex items-center justify-between">
+          <label for="newMemberNameInput" class="text-sm font-bold text-amber-200">إضافة اسم جديد إلى نهاية القائمة (بعد عبد الرحمن محمد)</label>
+          <span id="namesCountLabel" class="text-xs text-amber-300 font-bold"></span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="newMemberNameInput" placeholder="اكتب الاسم بالعربية أو الإنجليزية..." class="flex-1 rounded-xl bg-[#04241e] border border-amber-400/40 px-3.5 py-2 text-sm text-amber-100 focus:outline-none focus:border-amber-300" />
+          <button type="button" onclick="addNewNameAndAutoUpdateDatabase()" class="gold-btn px-4 py-2 rounded-xl text-sm whitespace-nowrap cursor-pointer">+ إضافة في نهاية القائمة</button>
+        </div>
+        <div class="pt-2">
+          <label for="adminNamesTextarea" class="block text-xs font-bold text-emerald-200/85 mb-1.5">قائمة الأسماء المرتبة (يبدأ بـ عبيدة عمر وينتهي الأساس بـ عبد الرحمن محمد ثم الإضافات الجديدة)</label>
+          <textarea id="adminNamesTextarea" rows="6" class="w-full rounded-xl bg-[#04241e] border border-amber-400/35 p-3 text-sm text-amber-100 leading-relaxed focus:outline-none focus:border-amber-300"></textarea>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="syncNamesFromGoogleSheet(true)" class="emerald-btn px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔄 مزامنة وسحب الأسماء الجديدة من Google Sheets</button>
+            <button type="button" onclick="saveNamesTextareaFromRole()" class="gold-btn px-4 py-1.5 rounded-xl text-xs cursor-pointer">حفظ قائمة الأسماء</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-emerald-950/75 border border-amber-400/25 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold text-amber-200">حالة الدورة ونظام الأدعية وترتيب الأدوار</span>
+          <span id="adminCycleBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-bold"></span>
+        </div>
+        <p id="adminCycleDetails" class="text-xs text-emerald-100/80 leading-relaxed"></p>
+      </div>
+
+      <div id="adminExclusiveSection" class="space-y-4">
+        <div class="p-4 rounded-2
+
+
+On Thu, 3 Dec 2026, 11:37 Mohamed Omar, <tech.egaci@gmail.com> wrote:
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تذكرني في دعائك — تأمين الملائكة</title>
+  <meta name="description" content="صندوق الأدعية اليومي لأعضاء المجموعة بظهر الغيب — تأمين الملائكة" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="تذكرني في دعائك" />
+  <meta property="og:description" content="صندوق الأدعية اليومي بظهر الغيب لأخينا في المجموعة — ستة أبواب، تأمين الملائكة، وتنبيه يومي." />
+  <meta id="ogImageMeta" property="og:image" content="" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="تذكرني في دعائك" />
+  <meta name="twitter:description" content="صندوق الأدعية اليومي بظهر الغيب لأخينا في المجموعة — تأمين الملائكة." />
+
   <!-- الخطوط العربية الأصيلة (Amiri للمخطوطات والأدعية، وCairo للواجهات والأزرار) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -362,7 +933,7 @@
          =================================================================== -->
     <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 sm:py-12 flex flex-col items-center justify-center">
 
-      <!-- 1. واجهة الصندوق التفاعلي المغلق (بدون أي نص توضيحي أسفل الصندوق) -->
+      <!-- 1. واجهة الصندوق التفاعلي المغلق -->
       <section id="closedBoxSection" class="w-full flex flex-col items-center justify-center py-6 text-center">
         <div
           id="prayerTreasureBox"
@@ -689,7 +1260,7 @@
       <div class="p-4 rounded-2xl bg-emerald-950/75 border border-amber-400/25 space-y-3">
         <div class="flex items-center justify-between">
           <label for="newMemberNameInput" class="text-sm font-bold text-amber-200">
-            إضافة اسم جديد إلى قاعدة البيانات (وتحديثها تلقائياً)
+            إضافة اسم جديد إلى نهاية القائمة (بعد عبد الرحمن محمد)
           </label>
           <span id="namesCountLabel" class="text-xs text-amber-300 font-bold"></span>
         </div>
@@ -698,7 +1269,7 @@
           <input
             type="text"
             id="newMemberNameInput"
-            placeholder="اكتب الاسم العربي الكامل..."
+            placeholder="اكتب الاسم بالعربية أو الإنجليزية..."
             class="flex-1 rounded-xl bg-[#04241e] border border-amber-400/40 px-3.5 py-2 text-sm text-amber-100 focus:outline-none focus:border-amber-300"
           />
           <button
@@ -706,14 +1277,14 @@
             onclick="addNewNameAndAutoUpdateDatabase()"
             class="gold-btn px-4 py-2 rounded-xl text-sm whitespace-nowrap cursor-pointer"
           >
-            + إضافة وتحديث قاعدة البيانات
+            + إضافة في نهاية القائمة
           </button>
         </div>
 
-        <!-- عرض قائمة الأسماء الحالية مع إمكانية الإضافة أو التعديل للمدير العام -->
+        <!-- عرض قائمة الأسماء الحالية مع الحفاظ التام على الترتيب -->
         <div class="pt-2">
           <label for="adminNamesTextarea" class="block text-xs font-bold text-emerald-200/85 mb-1.5">
-            قائمة الأسماء المعتمدة في قاعدة البيانات (اسم في كل سطر)
+            قائمة الأسماء المرتبة (يبدأ بـ عبيدة عمر وينتهي الأساس بـ عبد الرحمن محمد ثم الإضافات الجديدة)
           </label>
           <textarea
             id="adminNamesTextarea"
@@ -726,7 +1297,7 @@
               onclick="syncNamesFromGoogleSheet(true)"
               class="emerald-btn px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
             >
-              🔄 مزامنة من Google Sheets
+              🔄 مزامنة وسحب الأسماء الجديدة من Google Sheets
             </button>
             <button
               type="button"
@@ -739,10 +1310,10 @@
         </div>
       </div>
 
-      <!-- حالة الدورة التجريبية (١٦ يوماً) والتباديل والتوافيق -->
+      <!-- حالة الدورة التجريبية والتباديل والتوافيق -->
       <div class="p-4 rounded-2xl bg-emerald-950/75 border border-amber-400/25 space-y-1.5">
         <div class="flex items-center justify-between">
-          <span class="text-sm font-bold text-amber-200">حالة الدورة ونظام الأدعية</span>
+          <span class="text-sm font-bold text-amber-200">حالة الدورة ونظام الأدعية وترتيب الأدوار</span>
           <span id="adminCycleBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-bold"></span>
         </div>
         <p id="adminCycleDetails" class="text-xs text-emerald-100/80 leading-relaxed"></p>
@@ -893,14 +1464,15 @@
   </div>
 
   <!-- =====================================================================
-       البرمجة الكاملة للتطبيق (التوقيت اليومي، الأسماء الـ ١٦، المجموعات الـ ١٦،
-       التباديل والتوافيق، التنبيهات .ics، التحميل والمشاركة، الصلاحيات، وSheet 2)
+       البرمجة الكاملة للتطبيق (التوقيت اليومي، الربط الديناميكي بالشيت،
+       تعريب الأسماء الإنجليزية، الحفاظ على الترتيب وإضافة الجديد في النهاية)
        ===================================================================== -->
   <script>
     // -----------------------------------------------------------------------
-    // 1. الثوابت والأسماء العربية الستة عشر المعتمدة حصراً
+    // 1. القائمة الأساسية الثابتة الترتيب (من عبيدة عمر إلى عبد الرحمن محمد)
+    // وأي أسماء جديدة من Google Sheets تُلحق تلقائياً بعد «عبد الرحمن محمد»
     // -----------------------------------------------------------------------
-    const DEFAULT_ARABIC_NAMES = [
+    const BASE_ORDERED_ARABIC_NAMES = [
       'عبيدة عمر',
       'أحمد بكري',
       'علي العوضي',
@@ -925,10 +1497,10 @@
     const DEFAULT_REMINDER_1 = '07:00';
     const DEFAULT_REMINDER_2 = '15:00';
     const PRAYER_DAY_START_HOUR = 5; // يبدأ يوم الدعاء الساعة ٠٥:٠٠ صباحاً وينتهي ١١:٥٩:٥٩ مساءً
-    const TRIAL_CYCLE_DAYS = 16;     // الدورة التجريبية للـ ١٦ عضواً قبل التباديل والتوافيق
+    const TRIAL_CYCLE_DAYS = 16; // الدورة التجريبية الأولى (١٦ يوماً) قبل التباديل والتوافيق
 
     const STORAGE_KEYS = {
-      NAMES: 'tadhakkarni_arabic_names_v1',
+      NAMES: 'tadhakkarni_arabic_names_v2',
       ANCHOR_DAY_EPOCH: 'tadhakkarni_anchor_day_epoch_v1',
       SHEET_ID: 'tadhakkarni_sheet_id_v1',
       SHEET2_WEBHOOK: 'tadhakkarni_sheet2_webhook_v1',
@@ -955,7 +1527,6 @@
       { id: 6, title: 'راحة البال والرضا والمداومة على مساعدة المحتاج' }
     ];
 
-    // كل مجموعة تضم ٦ أدعية تغطي الأبواب الستة بدقة متكاملة
     const SIXTEEN_PRAYER_SETS = [
       // المجموعة 1
       [
@@ -1136,7 +1707,7 @@
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => {
         wrap.classList.add('hidden');
-      }, 3400);
+      }, 3600);
     }
 
     function closeModal(id) {
@@ -1144,8 +1715,6 @@
       if (el) el.classList.add('hidden');
     }
 
-    // حساب رقم اليوم المحلي بالأيام منذ بداية العصر (UTC days) لتحديد يوم الدعاء بدقة
-    // يوم الدعاء يبدأ الساعة 05:00 صباحاً وينتهي 11:59:59 مساءً؛ والساعات 00:00..04:59:59 تتبع يوم الدعاء السابق
     function getPrayerDayInfo(now = new Date()) {
       const adjusted = new Date(now.getTime());
       if (adjusted.getHours() < PRAYER_DAY_START_HOUR) {
@@ -1203,42 +1772,317 @@
     }
 
     // -----------------------------------------------------------------------
-    // 4. إدارة الأسماء العربية (١٦ اسماً) وقاعدة البيانات / Google Sheets
+    // 4. تعريب واستخراج الأسماء العربية من Google Sheets + حفظ الترتيب
+    // وإلحاق أي أسماء جديدة في نهاية القائمة بعد «عبد الرحمن محمد»
     // -----------------------------------------------------------------------
-    function sanitizeArabicName(raw) {
-      if (!raw) return '';
-      // إزالة أي أحرف إنجليزية أو أرقام أو رموز زائدة والحفاظ على العربية
-      return String(raw)
-        .replace(/[A-Za-z0-9_•\-–—|\\/]+/g, ' ')
-        .replace(/\s+/g, ' ')
+    const ENGLISH_TO_ARABIC_LEXICON = {
+      'obaida': 'عبيدة', 'ubayda': 'عبيدة', 'obayda': 'عبيدة', 'ubaida': 'عبيدة',
+      'omar': 'عمر', 'umar': 'عمر',
+      'ahmed': 'أحمد', 'ahmad': 'أحمد',
+      'bakri': 'بكري', 'bakry': 'بكري',
+      'ali': 'علي', 'aly': 'علي',
+      'elawady': 'العوضي', 'alawady': 'العوضي', 'awady': 'العوضي', 'el-awady': 'العوضي', 'al-awady': 'العوضي',
+      'hossam': 'حسام', 'hussam': 'حسام', 'hosam': 'حسام',
+      'zawamer': 'زوامر', 'zawamir': 'زوامر',
+      'abdelrahman': 'عبد الرحمن', 'abdulrahman': 'عبد الرحمن', 'abd-elrahman': 'عبد الرحمن', 'abdel-rahman': 'عبد الرحمن', 'abdul-rahman': 'عبد الرحمن',
+      'abdo': 'عبده', 'abdou': 'عبده', 'abdu': 'عبده',
+      'abdallah': 'عبد الله', 'abdullah': 'عبد الله', 'abd-allah': 'عبد الله',
+      'zidan': 'زيدان', 'zaidan': 'زيدان', 'zeidan': 'زيدان',
+      'sayed': 'سيد', 'saiid': 'سيد', 'sayid': 'سيد',
+      'ayad': 'عياد', 'ayyad': 'عياد',
+      'zayed': 'زايد', 'zaid': 'زايد',
+      'ismail': 'إسماعيل', 'ismael': 'إسماعيل', 'esmail': 'إسماعيل',
+      'elbehairy': 'البحيري', 'albehairy': 'البحيري', 'behairy': 'البحيري', 'el-behairy': 'البحيري', 'al-behairy': 'البحيري', 'elbohairy': 'البحيري',
+      'mohamed': 'محمد', 'mohammed': 'محمد', 'muhammad': 'محمد', 'mohammad': 'محمد',
+      'ammar': 'عمار', 'amar': 'عمار',
+      'yasser': 'ياسر', 'yaser': 'ياسر',
+      'hassan': 'حسان', 'hasan': 'حسان',
+      'fayez': 'فايز', 'faiz': 'فايز', 'fayiz': 'فايز',
+      'elhossainy': 'الحسيني', 'alhussaini': 'الحسيني', 'hossainy': 'الحسيني', 'hussaini': 'الحسيني', 'el-hossainy': 'الحسيني', 'elhusseiny': 'الحسيني', 'husseiny': 'الحسيني',
+      'elshafei': 'الشافعي', 'alshafei': 'الشافعي', 'shafei': 'الشافعي', 'el-shafei': 'الشافعي', 'al-shafei': 'الشافعي', 'elshafie': 'الشافعي',
+      'mahmoud': 'محمود', 'mahmud': 'محمود',
+      'mostafa': 'مصطفى', 'mustafa': 'مصطفى',
+      'ibrahim': 'إبراهيم', 'ebrahim': 'إبراهيم',
+      'khaled': 'خالد', 'khalid': 'خالد',
+      'tarek': 'طارق', 'tariq': 'طارق',
+      'youssef': 'يوسف', 'yusuf': 'يوسف', 'yousef': 'يوسف',
+      'kareem': 'كريم', 'karim': 'كريم',
+      'amr': 'عمرو', 'amro': 'عمرو',
+      'walid': 'وليد', 'waleed': 'وليد',
+      'hany': 'هاني', 'hani': 'هاني',
+      'sherif': 'شريف', 'sharif': 'شريف',
+      'ashraf': 'أشرف',
+      'adel': 'عادل', 'adil': 'عادل',
+      'samir': 'سمير', 'sameer': 'سمير',
+      'samy': 'سامي', 'sami': 'سامي',
+      'ramy': 'رامي', 'rami': 'رامي',
+      'tamer': 'تامر', 'tamir': 'تامر',
+      'wael': 'وائل',
+      'haitham': 'هيثم', 'haytham': 'هيثم',
+      'bassem': 'باسم', 'basem': 'باسم',
+      'nabil': 'نبيل', 'nabeel': 'نبيل',
+      'emad': 'عماد', 'imad': 'عماد',
+      'essam': 'عصام', 'issam': 'عصام',
+      'alaa': 'علاء',
+      'bahaa': 'بهاء',
+      'diaa': 'ضياء',
+      'islam': 'إسلام', 'eslam': 'إسلام',
+      'osama': 'أسامة', 'usama': 'أسامة',
+      'hamza': 'حمزة', 'hamzah': 'حمزة',
+      'bilal': 'بلال', 'belal': 'بلال',
+      'anas': 'أنس',
+      'ziad': 'زياد', 'zyad': 'زياد',
+      'mazen': 'مازن', 'mazin': 'مازن',
+      'marwan': 'مروان',
+      'hatem': 'حاتم', 'hatim': 'حاتم',
+      'hazem': 'حازم', 'hazim': 'حازم',
+      'hesam': 'هشام', 'hesham': 'هشام', 'hisham': 'هشام',
+      'ayman': 'أيمن',
+      'magdy': 'مجدي', 'magdi': 'مجدي',
+      'maged': 'ماجد', 'majid': 'ماجد',
+      'gamal': 'جمال', 'jamal': 'جمال',
+      'kamal': 'كمال',
+      'galal': 'جلال', 'jalal': 'جلال',
+      'saad': 'سعد',
+      'salah': 'صلاح',
+      'mansour': 'منصور', 'mansur': 'منصور',
+      'nasser': 'ناصر', 'nasir': 'ناصر',
+      'salem': 'سالم', 'salim': 'سالم',
+      'soliman': 'سليمان', 'sulaiman': 'سليمان', 'suleiman': 'سليمان',
+      'dawoud': 'داود', 'dawood': 'داود', 'daoud': 'داود',
+      'yahya': 'يحيى', 'yehia': 'يحيى',
+      'zakaria': 'زكريا',
+      'younes': 'يونس', 'yunus': 'يونس',
+      'eyad': 'إياد', 'iyad': 'إياد',
+      'fouad': 'فؤاد', 'fuad': 'فؤاد',
+      'farouk': 'فاروق', 'farooq': 'فاروق',
+      'fathy': 'فتحي', 'fathi': 'فتحي',
+      'ragab': 'رجب', 'rajab': 'رجب',
+      'shaaban': 'شعبان', 'shaban': 'شعبان',
+      'ramadan': 'رمضان',
+      'eid': 'عيد',
+      'badr': 'بدر',
+      'gaber': 'جابر', 'jaber': 'جابر',
+      'saber': 'صابر', 'sabir': 'صابر',
+      'amer': 'عامر', 'amir': 'أمير', 'ameer': 'أمير',
+      'sharaf': 'شرف',
+      'helmy': 'حلمي', 'helmi': 'حلمي',
+      'fahmy': 'فهمي', 'fahmi': 'فهمي',
+      'azmy': 'عزمي', 'azmi': 'عزمي',
+      'ruslan': 'رسلان', 'raslan': 'رسلان',
+      'badawy': 'بدوي', 'badawi': 'بدوي',
+      'elmasry': 'المصري', 'almasry': 'المصري', 'masry': 'المصري',
+      'elsharkawy': 'الشرقاوي', 'sharkawy': 'الشرقاوي',
+      'elmenshawy': 'المنشاوي', 'menshawy': 'المنشاوي',
+      'elgammal': 'الجمال', 'gammal': 'جمال',
+      'elnaggar': 'النجار', 'naggar': 'نجار',
+      'elhaddad': 'الحداد', 'haddad': 'حداد',
+      'elsayed': 'السيد', 'alsayed': 'السيد',
+      'abdelaziz': 'عبد العزيز', 'abdulaziz': 'عبد العزيز',
+      'abdelkader': 'عبد القادر', 'abdulkader': 'عبد القادر',
+      'abdelhamid': 'عبد الحميد', 'abdulhamid': 'عبد الحميد',
+      'abdelhalim': 'عبد الحليم', 'abdulhalim': 'عبد الحليم',
+      'abdellatif': 'عبد اللطيف', 'abdullatif': 'عبد اللطيف',
+      'abdelwahab': 'عبد الوهاب', 'abdulwahab': 'عبد الوهاب',
+      'abdelmonem': 'عبد المنعم', 'abdulmonem': 'عبد المنعم',
+      'abdelnasser': 'عبد الناصر', 'abdulnasser': 'عبد الناصر',
+      'abdelrazek': 'عبد الرازق', 'abdulrazek': 'عبد الرازق',
+      'abdelkarim': 'عبد الكريم', 'abdulkarim': 'عبد الكريم',
+      'abdelsalam': 'عبد السلام', 'abdulsalam': 'عبد السلام',
+      'abdelghani': 'عبد الغني', 'abdulghani': 'عبد الغني',
+      'abdelmeguid': 'عبد المجيد', 'abdulmajid': 'عبد المجيد',
+      'abdelraouf': 'عبد الرؤوف', 'abdulraouf': 'عبد الرؤوف',
+      'abdelkhalek': 'عبد الخالق', 'abdulkhalek': 'عبد الخالق',
+      'abdelatti': 'عبد العاطي', 'abdelaty': 'عبد العاطي',
+      'abdelmaksoud': 'عبد المقصود',
+      'abdelrehim': 'عبد الرحيم', 'abdulrahim': 'عبد الرحيم'
+    };
+
+    function transliterateEnglishTokenToArabic(token) {
+      const cleanToken = token.toLowerCase().replace(/[^a-z-]/g, '');
+      if (!cleanToken) return '';
+      if (ENGLISH_TO_ARABIC_LEXICON[cleanToken]) {
+        return ENGLISH_TO_ARABIC_LEXICON[cleanToken];
+      }
+
+      let s = cleanToken;
+      let prefix = '';
+      if (s.startsWith('abdel') && s.length > 6) {
+        prefix = 'عبد ';
+        s = s.slice(5);
+      } else if (s.startsWith('abdul') && s.length > 6) {
+        prefix = 'عبد ';
+        s = s.slice(5);
+      } else if ((s.startsWith('el') || s.startsWith('al')) && s.length > 4 && !['ali', 'alaa', 'amir'].includes(s)) {
+        prefix = 'ال';
+        s = s.slice(2);
+      }
+
+      if (ENGLISH_TO_ARABIC_LEXICON[s]) {
+        return prefix + ENGLISH_TO_ARABIC_LEXICON[s];
+      }
+
+      // تحويل صوتي تقريبي لأي اسم إنجليزي جديد غير مدرج في القاموس
+      let res = s
+        .replace(/^kh/, 'خ')
+        .replace(/kh/g, 'خ')
+        .replace(/gh/g, 'غ')
+        .replace(/sh/g, 'ش')
+        .replace(/th/g, 'ث')
+        .replace(/ch/g, 'تش')
+        .replace(/ph/g, 'ف')
+        .replace(/ou|oo|u/g, 'و')
+        .replace(/ee|ei|ie|y$|i/g, 'ي')
+        .replace(/^a/, 'أ')
+        .replace(/^e/, 'إ')
+        .replace(/^o/, 'أ')
+        .replace(/a/g, 'ا')
+        .replace(/b/g, 'ب')
+        .replace(/c/g, 'ك')
+        .replace(/d/g, 'د')
+        .replace(/e/g, '')
+        .replace(/f/g, 'ف')
+        .replace(/g/g, 'ج')
+        .replace(/h/g, 'ه')
+        .replace(/j/g, 'ج')
+        .replace(/k/g, 'ك')
+        .replace(/l/g, 'ل')
+        .replace(/m/g, 'م')
+        .replace(/n/g, 'ن')
+        .replace(/o/g, 'و')
+        .replace(/p/g, 'ب')
+        .replace(/q/g, 'ق')
+        .replace(/r/g, 'ر')
+        .replace(/s/g, 'س')
+        .replace(/t/g, 'ت')
+        .replace(/v/g, 'ف')
+        .replace(/w/g, 'و')
+        .replace(/x/g, 'كس')
+        .replace(/y/g, 'ي')
+        .replace(/z/g, 'ز');
+
+      return (prefix + res).replace(/\s+/g, ' ').trim();
+    }
+
+    function normalizeArabicComparisonKey(name) {
+      return String(name || '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/\s+/g, '')
         .trim();
+    }
+
+    function extractOrTranslateToArabicName(rawInput) {
+      if (!rawInput) return '';
+      const raw = String(rawInput).trim();
+
+      // تجاهل العناوين والرموز البريدية والأرقام الصرفة
+      if (/^(name|names|full\s*name|member|email|id|no|الاسم|الاسماء|الأسماء|م|رقم)$/i.test(raw)) {
+        return '';
+      }
+      if (raw.includes('@') || /^https?:\/\//i.test(raw)) {
+        return '';
+      }
+
+      // 1. إذا كانت الخلية تحتوي على نص عربي، نستخرجه مباشرة
+      const arabicMatches = raw.match(/[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g);
+      if (arabicMatches && arabicMatches.length > 0) {
+        const bestArabic = arabicMatches.sort((a, b) => b.length - a.length)[0].replace(/\s+/g, ' ').trim();
+        if (bestArabic.length >= 2 && !/^(الاسم|الاسماء|الأسماء|بدوناسم)$/i.test(bestArabic.replace(/\s+/g, ''))) {
+          return bestArabic;
+        }
+      }
+
+      // 2. إذا كان الاسم مكتوباً بالإنجليزية، نعربه إلى العربية
+      const englishWords = raw.match(/[A-Za-z][A-Za-z'-]*/g);
+      if (englishWords && englishWords.length > 0) {
+        // دمج "Abd El" أو "Abdul" مع الكلمة التالية
+        const mergedTokens = [];
+        for (let i = 0; i < englishWords.length; i++) {
+          const w = englishWords[i].toLowerCase();
+          if ((w === 'abd' || w === 'abdel' || w === 'abdul') && i + 1 < englishWords.length) {
+            const nextW = englishWords[i + 1].toLowerCase();
+            if ((nextW === 'el' || nextW === 'al') && i + 2 < englishWords.length) {
+              mergedTokens.push('abdel' + englishWords[i + 2]);
+              i += 2;
+            } else {
+              mergedTokens.push('abdel' + englishWords[i + 1]);
+              i += 1;
+            }
+          } else {
+            mergedTokens.push(englishWords[i]);
+          }
+        }
+
+        const arabicParts = mergedTokens
+          .map(transliterateEnglishTokenToArabic)
+          .filter(Boolean);
+
+        const translated = arabicParts.join(' ').replace(/\s+/g, ' ').trim();
+        if (translated.length >= 2) {
+          return translated;
+        }
+      }
+
+      return '';
+    }
+
+    // دمج الأسماء مع الحفاظ التام على الترتيب:
+    // يبدأ بـ BASE_ORDERED_ARABIC_NAMES (عبيدة عمر -> ... -> عبد الرحمن محمد)
+    // وأي اسم جديد غير موجود يُضاف في آخر القائمة فقط
+    function mergePreservingOrderAndAppendingNew(existingOrderedList, incomingRawNames) {
+      const result = [];
+      const seenKeys = new Set();
+
+      const pushIfNew = (candidate) => {
+        const arabic = extractOrTranslateToArabicName(candidate);
+        if (!arabic || arabic.length < 2) return;
+        const key = normalizeArabicComparisonKey(arabic);
+        if (!key || seenKeys.has(key)) return;
+        seenKeys.add(key);
+        result.push(arabic);
+      };
+
+      // أولاً: تثبيت القائمة الأساسية الـ ١٦ بنفس ترتيبها الدقيق
+      BASE_ORDERED_ARABIC_NAMES.forEach(pushIfNew);
+
+      // ثانياً: الحفاظ على أي أسماء إضافية سبق إلحاقها في نهاية القائمة بنفس ترتيب إضافتها
+      (existingOrderedList || []).forEach(pushIfNew);
+
+      // ثالثاً: إلحاق أي أسماء جديدة قادمة من Google Sheets في ذيل القائمة بعد «عبد الرحمن محمد»
+      (incomingRawNames || []).forEach(pushIfNew);
+
+      return result;
     }
 
     function getStoredNames() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.NAMES);
         if (!raw) {
-          localStorage.setItem(STORAGE_KEYS.NAMES, JSON.stringify(DEFAULT_ARABIC_NAMES));
-          return [...DEFAULT_ARABIC_NAMES];
+          const initial = [...BASE_ORDERED_ARABIC_NAMES];
+          localStorage.setItem(STORAGE_KEYS.NAMES, JSON.stringify(initial));
+          return initial;
         }
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          const cleaned = parsed.map(sanitizeArabicName).filter(Boolean);
-          if (cleaned.length > 0) return cleaned;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const merged = mergePreservingOrderAndAppendingNew(parsed, []);
+          localStorage.setItem(STORAGE_KEYS.NAMES, JSON.stringify(merged));
+          return merged;
         }
       } catch (_) {}
-      return [...DEFAULT_ARABIC_NAMES];
+      return [...BASE_ORDERED_ARABIC_NAMES];
     }
 
     function persistNamesList(namesArray, autoSyncNote = '') {
-      const cleaned = namesArray.map(sanitizeArabicName).filter(Boolean);
-      if (cleaned.length === 0) {
+      const merged = mergePreservingOrderAndAppendingNew(namesArray, []);
+      if (merged.length === 0) {
         showToast('يجب أن تحتوي القائمة على اسم عربي واحد على الأقل.', true);
         return false;
       }
-      localStorage.setItem(STORAGE_KEYS.NAMES, JSON.stringify(cleaned));
-      updateNamesCountBadges(cleaned.length);
-      renderDailyPrayerCard(cleaned, autoSyncNote);
+      localStorage.setItem(STORAGE_KEYS.NAMES, JSON.stringify(merged));
+      updateNamesCountBadges(merged.length);
+      renderDailyPrayerCard(merged, autoSyncNote);
       return true;
     }
 
@@ -1257,81 +2101,145 @@
       return (localStorage.getItem(STORAGE_KEYS.SHEET2_WEBHOOK) || '').trim();
     }
 
-    function parseNamesFromSheetText(text) {
-      const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-      const found = [];
-      for (const line of lines) {
-        // استخراج القيم المفصولة بفواصل في CSV
-        const cells = line.match(/(".*?"|[^",\s]+(?:\s+[^",\s]+)*)/g) || [line];
-        for (const cell of cells) {
-          const unquoted = cell.replace(/^"|"$/g, '').trim();
-          const cleaned = sanitizeArabicName(unquoted);
-          // استبعاد الكلمات الإنجليزية الشائعة أو العناوين
-          if (cleaned && cleaned.length >= 2 && !/^(الاسم|الاسماء|الأسماء|name|names)$/i.test(cleaned)) {
-            if (!found.includes(cleaned)) {
-              found.push(cleaned);
-            }
+    function parseCsvRows(csvText) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
           }
+        } else if (ch === ',' && !inQuotes) {
+          row.push(field.trim());
+          field = '';
+        } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(field.trim());
+          if (row.some((c) => c !== '')) rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += ch;
         }
       }
-      return found;
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some((c) => c !== '')) rows.push(row);
+      }
+      return rows;
+    }
+
+    function extractCandidateNamesFromSheetCsv(csvText) {
+      const rows = parseCsvRows(csvText);
+      const candidates = [];
+
+      rows.forEach((cells, rowIdx) => {
+        // تخطي صف العناوين الأول إن كان يحتوي على كلمة Name أو الاسم
+        if (rowIdx === 0 && cells.some((c) => /^(name|names|full\s*name|الاسم|الأسماء)$/i.test(c.trim()))) {
+          return;
+        }
+        cells.forEach((cell) => {
+          const val = (cell || '').trim();
+          if (!val || /^\d+$/.test(val)) return;
+          const arabicName = extractOrTranslateToArabicName(val);
+          if (arabicName) {
+            candidates.push(arabicName);
+          }
+        });
+      });
+
+      return candidates;
+    }
+
+    async function fetchSheetCsvText(sheetId) {
+      const cacheBust = Date.now();
+      const endpoints = [
+        `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv&_=${cacheBust}`,
+        `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/export?format=csv&_=${cacheBust}`
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res.ok) {
+            const text = await res.text();
+            if (text && !text.trim().startsWith('<!DOCTYPE html')) {
+              return text;
+            }
+          }
+        } catch (_) {}
+      }
+      return null;
     }
 
     async function syncNamesFromGoogleSheet(showFeedback = false) {
       const sheetId = getSheetId();
+      const currentOrdered = getStoredNames();
+
       if (!sheetId) {
         if (showFeedback) showToast('لم يتم ضبط معرّف Google Sheet بعد.', true);
         return;
       }
-      const csvUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/export?format=csv`;
-      try {
-        const res = await fetch(csvUrl, { cache: 'no-store' });
-        if (!res.ok) throw new Error('تعذر الوصول إلى الشيت');
-        const csvText = await res.text();
-        const extracted = parseNamesFromSheetText(csvText);
-        if (extracted.length > 0) {
-          localStorage.setItem(STORAGE_KEYS.NAMES, JSON.stringify(extracted));
-          updateNamesCountBadges(extracted.length);
-          renderDailyPrayerCard(extracted, 'مزامنة Google Sheets');
-          if (document.getElementById('adminNamesTextarea')) {
-            document.getElementById('adminNamesTextarea').value = extracted.join('\n');
-          }
-          if (showFeedback) {
-            showToast(`تم تحديث قاعدة البيانات (${toArabicDigits(extracted.length)} أسماء).`);
-          }
-        } else if (showFeedback) {
-          showToast('تم الاتصال بالشيت، وتم الإبقاء على الأسماء العربية المعتمدة.', false);
-        }
-      } catch (_) {
-        const currentNames = getStoredNames();
-        renderDailyPrayerCard(currentNames, 'قاعدة البيانات المحلية');
+
+      const csvText = await fetchSheetCsvText(sheetId);
+      if (csvText) {
+        const sheetCandidates = extractCandidateNamesFromSheetCsv(csvText);
+        const updatedList = mergePreservingOrderAndAppendingNew(currentOrdered, sheetCandidates);
+        const addedCount = Math.max(0, updatedList.length - currentOrdered.length);
+
+        localStorage.setItem(STORAGE_KEYS.NAMES, JSON.stringify(updatedList));
+        updateNamesCountBadges(updatedList.length);
+        renderDailyPrayerCard(updatedList, 'متصل بـ Google Sheets');
+
+        const textarea = document.getElementById('adminNamesTextarea');
+        if (textarea) textarea.value = updatedList.join('\n');
+
         if (showFeedback) {
-          showToast('تم التحديث من قاعدة البيانات المعتمدة (' + toArabicDigits(currentNames.length) + ' أسماء).');
+          if (addedCount > 0) {
+            showToast(`تمت إضافة ${toArabicDigits(addedCount)} أسماء جديدة في نهاية القائمة (الإجمالي ${toArabicDigits(updatedList.length)}).`);
+          } else {
+            showToast(`تمت المزامنة مع الشيت بنجاح (${toArabicDigits(updatedList.length)} أسماء مرتبة).`);
+          }
+        }
+      } else {
+        renderDailyPrayerCard(currentOrdered, 'قاعدة البيانات المحلية');
+        if (showFeedback) {
+          showToast('تعذر الاتصال المباشر بالشيت حالياً؛ تأكد أن الشيت مشارك للعرض العام (Anyone with the link).', true);
         }
       }
     }
 
     // -----------------------------------------------------------------------
-    // 5. محرك الدوران اليومي (٠٥:٠٠ ص إلى ١١:٥٩:٥٩ م)، الدورة التجريبية ١٦ يوماً،
-    //    والتباديل والتوافيق بعد انتهاء الدورة التجريبية
+    // 5. محرك الدوران اليومي وترتيب الأدوار المحمي عند زيادة الأسماء
     // -----------------------------------------------------------------------
     function computeTodayData(namesList = getStoredNames()) {
+      const safeNames = Array.isArray(namesList) && namesList.length > 0 ? namesList : [...BASE_ORDERED_ARABIC_NAMES];
       const { prayerDayKey, dayEpoch } = getPrayerDayInfo(new Date());
       const anchorEpoch = getAnchorDayEpoch();
       const elapsedDays = Math.max(0, dayEpoch - anchorEpoch);
 
-      const recipientIndex = elapsedDays % namesList.length;
-      const recipientName = namesList[recipientIndex];
+      // بما أن الأسماء الجديدة تُلحق في ذيل القائمة بعد الاسم رقم 16 (عبد الرحمن محمد)،
+      // فإن فهرس كل عضو حالي (0..15) يظل ثابتاً تماماً دون أي ترحيل أو لخبطة في الأدوار،
+      // وتدخل الأسماء المضافة في الذيل تلقائياً في نهاية الدورة الحالية.
+      const recipientIndex = elapsedDays % safeNames.length;
+      const recipientName = safeNames[recipientIndex];
       const isTrialPhase = elapsedDays < TRIAL_CYCLE_DAYS;
       const trialDayNumber = (elapsedDays % TRIAL_CYCLE_DAYS) + 1;
 
       const prayers = SIX_PRAYER_CATEGORIES.map((category, doorIdx) => {
         let setIndex;
         if (isTrialPhase) {
-          // خلال الدورة التجريبية للـ ١٦ عضواً: كل يوم يستخدم مجموعته المطابقة (٠..١٥)
           setIndex = elapsedDays % SIXTEEN_PRAYER_SETS.length;
         } else {
-          // بعد الدورة التجريبية: تباديل وتوافيق عبر المجموعات الـ ١٦ لكل باب من الأبواب الستة
           const seed = hashString(`${prayerDayKey}|day:${elapsedDays}|door:${category.id}|person:${recipientIndex}`);
           setIndex = seed % SIXTEEN_PRAYER_SETS.length;
         }
@@ -1673,7 +2581,6 @@
         canvas.height = height;
         const ctx = canvas.getContext('2d');
 
-        // خلفية زمردية فخمة
         const bgGrad = ctx.createLinearGradient(0, 0, width, height);
         bgGrad.addColorStop(0, '#04241e');
         bgGrad.addColorStop(0.5, '#083b31');
@@ -1681,7 +2588,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
 
-        // بطاقة المخطوطة الذهبية في المنتصف
         const padX = 56;
         const padY = 56;
         const cardW = width - padX * 2;
@@ -1718,7 +2624,6 @@
         ctx.font = 'bold 62px Amiri, serif';
         ctx.fillText(data.recipientName, width / 2, padY + 198);
 
-        // خط فاصل ذهبي
         ctx.strokeStyle = 'rgba(197, 155, 39, 0.5)';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -1726,7 +2631,6 @@
         ctx.lineTo(width - padX - 90, padY + 230);
         ctx.stroke();
 
-        // رسم الأدعية الستة
         let cursorY = padY + 282;
         ctx.textAlign = 'right';
         const textRightX = width - padX - 52;
@@ -1794,7 +2698,6 @@
         }
       }
 
-      // نسخ النص كبديل موثوق أو فتح واتساب
       try {
         const tempArea = document.createElement('textarea');
         tempArea.value = shareText;
@@ -1861,388 +2764,4 @@
     function submitPasswordAuth(event) {
       event.preventDefault();
       const input = document.getElementById('rolePasswordInput');
-      const err = document.getElementById('passwordErrorMsg');
-      const entered = (input ? input.value : '').trim();
-
-      if (entered === getAdminPassword()) {
-        currentSessionRole = 'admin';
-        closeModal('passwordModal');
-        openAdminPanelForRole('admin');
-        showToast('تم الدخول بصلاحية المدير العام (Admin).');
-        return;
-      }
-
-      if (entered === getSuperUserPassword()) {
-        currentSessionRole = 'superuser';
-        closeModal('passwordModal');
-        openAdminPanelForRole('superuser');
-        showToast('تم الدخول بصلاحية مشرف الإضافات (Super User).');
-        return;
-      }
-
-      if (err) {
-        err.textContent = 'كلمة المرور غير صحيحة.';
-        err.classList.remove('hidden');
-      }
-    }
-
-    function logoutAndCloseAdminPanel() {
-      currentSessionRole = null;
-      closeModal('adminPanelModal');
-      showToast('تم تسجيل الخروج من لوحة الإدارة.');
-    }
-
-    function openAdminPanelForRole(role) {
-      const names = getStoredNames();
-      const roleBadge = document.getElementById('activeRoleBadge');
-      const banner = document.getElementById('rolePermissionsBanner');
-      const exclusiveSec = document.getElementById('adminExclusiveSection');
-      const textarea = document.getElementById('adminNamesTextarea');
-      const newNameInput = document.getElementById('newMemberNameInput');
-
-      if (newNameInput) newNameInput.value = '';
-      if (textarea) textarea.value = names.join('\n');
-      updateNamesCountBadges(names.length);
-
-      if (role === 'admin') {
-        if (roleBadge) {
-          roleBadge.textContent = 'Admin — صلاحيات كاملة';
-          roleBadge.className = 'text-xs px-3 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-400/50 font-extrabold';
-        }
-        if (banner) {
-          banner.textContent = 'أنت مسجل دخول كـ Admin: تملك كامل الصلاحيات العليا والدنيا، بما في ذلك إضافة الأسماء وتحديث قاعدة البيانات، وتغيير كلمات المرور، وإعدادات Google Sheets وSheet 2، وبدء الدورة من الاسم الأول.';
-        }
-        if (exclusiveSec) exclusiveSec.classList.remove('hidden');
-      } else {
-        if (roleBadge) {
-          roleBadge.textContent = 'Super User — إضافة وتحديث قاعدة البيانات فقط';
-          roleBadge.className = 'text-xs px-3 py-0.5 rounded-full bg-emerald-700/60 text-emerald-100 border border-emerald-300/40 font-extrabold';
-        }
-        if (banner) {
-          banner.textContent = 'صلاحية Super User مقتصرة على إضافة أسماء جديدة لقاعدة البيانات وتحديثها تلقائياً؛ ولا يُسمح بتغيير كلمة المرور أو تعديل التصميم أو مسح النظام.';
-        }
-        if (exclusiveSec) exclusiveSec.classList.add('hidden');
-      }
-
-      // تعبئة بيانات الأدمن إن وُجدت
-      const adminPassInput = document.getElementById('newAdminPassInput');
-      const superPassInput = document.getElementById('newSuperUserPassInput');
-      const sheetIdInput = document.getElementById('sheetIdInput');
-      const sheet2WebhookInput = document.getElementById('sheet2WebhookInput');
-
-      if (adminPassInput) adminPassInput.value = getAdminPassword();
-      if (superPassInput) superPassInput.value = getSuperUserPassword();
-      if (sheetIdInput) sheetIdInput.value = getSheetId();
-      if (sheet2WebhookInput) sheet2WebhookInput.value = getSheet2Webhook();
-
-      // تحديث مؤشر الدورة
-      const todayData = computeTodayData(names);
-      const cycleBadge = document.getElementById('adminCycleBadge');
-      const cycleDetails = document.getElementById('adminCycleDetails');
-      if (cycleBadge) {
-        cycleBadge.textContent = todayData.isTrialPhase
-          ? `الدورة التجريبية (${toArabicDigits(todayData.trialDayNumber)}/١٦)`
-          : 'وضع التباديل والتوافيق نشط';
-      }
-      if (cycleDetails) {
-        cycleDetails.textContent = todayData.isTrialPhase
-          ? 'البرنامج في الدورة التجريبية للـ ١٦ عضواً (أيام ١ إلى ١٦)، وبعد اكتمالها ينتقل تلقائياً إلى التباديل والتوافيق اليومية عبر ١٦ مجموعة في ٦ أبواب.'
-          : 'اكتملت الدورة التجريبية للـ ١٦ عضواً ويعمل البرنامج حالياً بنظام التباديل والتوافيق اليومية عبر ١٦ مجموعة في ٦ أبواب.';
-      }
-
-      renderSheet2AdminLog();
-      document.getElementById('adminPanelModal').classList.remove('hidden');
-    }
-
-    function addNewNameAndAutoUpdateDatabase() {
-      if (!currentSessionRole) {
-        showToast('يلزم تسجيل الدخول أولاً.', true);
-        return;
-      }
-      const input = document.getElementById('newMemberNameInput');
-      const rawVal = input ? input.value : '';
-      const cleaned = sanitizeArabicName(rawVal);
-
-      if (!cleaned || cleaned.length < 2) {
-        showToast('يرجى إدخال اسم عربي صحيح.', true);
-        return;
-      }
-
-      const currentList = getStoredNames();
-      if (currentList.includes(cleaned)) {
-        showToast('هذا الاسم موجود بالفعل في قاعدة البيانات.', true);
-        return;
-      }
-
-      currentList.push(cleaned);
-      const saved = persistNamesList(currentList, 'تحديث تلقائي لقاعدة البيانات');
-      if (saved) {
-        if (input) input.value = '';
-        const textarea = document.getElementById('adminNamesTextarea');
-        if (textarea) textarea.value = currentList.join('\n');
-        showToast(`تمت إضافة «${cleaned}» وتحديث قاعدة البيانات تلقائياً.`);
-      }
-    }
-
-    function saveNamesTextareaFromRole() {
-      if (!currentSessionRole) {
-        showToast('يلزم تسجيل الدخول أولاً.', true);
-        return;
-      }
-      const textarea = document.getElementById('adminNamesTextarea');
-      if (!textarea) return;
-
-      const lines = textarea.value.split(/\r?\n/).map(sanitizeArabicName).filter(Boolean);
-      if (lines.length === 0) {
-        showToast('القائمة لا يمكن أن تكون فارغة.', true);
-        return;
-      }
-
-      const saved = persistNamesList(lines, 'تحديث قائمة الأسماء');
-      if (saved) {
-        textarea.value = lines.join('\n');
-        showToast(`تم حفظ وتحديث قاعدة البيانات (${toArabicDigits(lines.length)} أسماء).`);
-      }
-    }
-
-    function saveNewPasswordsByAdmin() {
-      if (currentSessionRole !== 'admin') {
-        showToast('تغيير كلمات المرور مقتصر على Admin فقط.', true);
-        return;
-      }
-      const adminInput = document.getElementById('newAdminPassInput');
-      const superInput = document.getElementById('newSuperUserPassInput');
-
-      const nextAdmin = (adminInput ? adminInput.value : '').trim();
-      const nextSuper = (superInput ? superInput.value : '').trim();
-
-      if (!nextAdmin || nextAdmin.length < 3 || !nextSuper || nextSuper.length < 3) {
-        showToast('يرجى إدخال كلمات مرور صالحة لـ Admin و Super User.', true);
-        return;
-      }
-
-      if (nextAdmin === nextSuper) {
-        showToast('يفضل اختلاف كلمة مرور Admin عن كلمة مرور Super User.', true);
-        return;
-      }
-
-      localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, nextAdmin);
-      localStorage.setItem(STORAGE_KEYS.SUPERUSER_PASS, nextSuper);
-      showToast('تم حفظ كلمات المرور الجديدة بنجاح.');
-    }
-
-    function saveSheetSettingsByAdmin() {
-      if (currentSessionRole !== 'admin') {
-        showToast('تعديل إعدادات الشيت مقتصر على Admin فقط.', true);
-        return;
-      }
-      const sheetIdVal = (document.getElementById('sheetIdInput')?.value || '').trim();
-      const webhookVal = (document.getElementById('sheet2WebhookInput')?.value || '').trim();
-
-      localStorage.setItem(STORAGE_KEYS.SHEET_ID, sheetIdVal || DEFAULT_SHEET_ID);
-      localStorage.setItem(STORAGE_KEYS.SHEET2_WEBHOOK, webhookVal);
-      showToast('تم حفظ إعدادات قاعدة البيانات وSheet 2.');
-      syncNamesFromGoogleSheet(false);
-    }
-
-    function resetCampaignToFirstNameByAdmin() {
-      if (currentSessionRole !== 'admin') {
-        showToast('إعادة ضبط الدورة مقتصرة على Admin فقط.', true);
-        return;
-      }
-      resetAnchorToToday();
-      renderDailyPrayerCard(getStoredNames(), 'بدء الدورة من الاسم الأول');
-      openAdminPanelForRole('admin');
-      showToast('تمت إعادة الضبط ليبدأ اليوم من أول اسم في القائمة.');
-    }
-
-    // -----------------------------------------------------------------------
-    // 10. مقترحات «كيف يمكن تطوير التطبيق» وتجميعها في Sheet 2 (حد ١٠٠ حرف)
-    // -----------------------------------------------------------------------
-    function openFeedbackModalFromMenu() {
-      closeAdminDropdown();
-      const nameInput = document.getElementById('suggestionSenderName');
-      const textInput = document.getElementById('suggestionTextInput');
-      if (nameInput) nameInput.value = '';
-      if (textInput) textInput.value = '';
-      updateSuggestionCharCounter();
-      document.getElementById('feedbackModal').classList.remove('hidden');
-      setTimeout(() => textInput && textInput.focus(), 80);
-    }
-
-    function updateSuggestionCharCounter() {
-      const textInput = document.getElementById('suggestionTextInput');
-      const counter = document.getElementById('suggestionCharCounter');
-      if (!textInput || !counter) return;
-
-      if (textInput.value.length > 100) {
-        textInput.value = textInput.value.slice(0, 100);
-      }
-      const len = textInput.value.length;
-      counter.textContent = `${toArabicDigits(len)} / ١٠٠`;
-    }
-
-    function getSheet2Suggestions() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.SHEET2_LOGS);
-        const parsed = JSON.parse(raw || '[]');
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function renderSheet2AdminLog() {
-      const container = document.getElementById('sheet2AdminLogList');
-      if (!container) return;
-
-      const items = getSheet2Suggestions();
-      if (items.length === 0) {
-        container.innerHTML = '<div class="text-emerald-200/70 italic">لا توجد مقترحات مسجلة في Sheet 2 حتى الآن.</div>';
-        return;
-      }
-
-      container.innerHTML = items.slice().reverse().map((item) => `
-        <div class="p-2.5 rounded-xl bg-[#04241e] border border-amber-400/20">
-          <div class="flex items-center justify-between text-[11px] text-amber-200/85 mb-1">
-            <span class="font-bold">${item.name || 'بدون اسم'}</span>
-            <span>${item.timestamp}</span>
-          </div>
-          <p class="text-emerald-100 leading-relaxed">${item.message}</p>
-        </div>
-      `).join('');
-    }
-
-    function exportSheet2Csv() {
-      if (currentSessionRole !== 'admin') {
-        showToast('تصدير Sheet 2 مقتصر على Admin فقط.', true);
-        return;
-      }
-      const items = getSheet2Suggestions();
-      if (items.length === 0) {
-        showToast('لا توجد مقترحات لتصديرها.', true);
-        return;
-      }
-
-      const escapeCsv = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
-      const rows = [
-        ['التاريخ والوقت', 'الاسم', 'المقترح (حد ١٠٠ حرف)'].map(escapeCsv).join(',')
-      ];
-      items.forEach((it) => {
-        rows.push([it.timestamp, it.name || 'بدون اسم', it.message].map(escapeCsv).join(','));
-      });
-
-      const bom = '\uFEFF';
-      const blob = new Blob([bom + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Sheet2_مقترحات_تطوير_التطبيق.csv';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('تم تصدير ملف Sheet 2 (.csv) بنجاح.');
-    }
-
-    async function submitDevelopmentSuggestion(event) {
-      event.preventDefault();
-      const nameInput = document.getElementById('suggestionSenderName');
-      const textInput = document.getElementById('suggestionTextInput');
-
-      const senderName = (nameInput ? nameInput.value : '').trim() || 'بدون اسم';
-      const message = (textInput ? textInput.value : '').trim().slice(0, 100);
-
-      if (!message) {
-        showToast('يرجى كتابة مقترحك أولاً (بحد أقصى ١٠٠ حرف).', true);
-        return;
-      }
-
-      const entry = {
-        name: senderName,
-        message,
-        timestamp: new Date().toLocaleString('ar-EG'),
-        sheetTarget: 'Sheet 2'
-      };
-
-      const logs = getSheet2Suggestions();
-      logs.push(entry);
-      localStorage.setItem(STORAGE_KEYS.SHEET2_LOGS, JSON.stringify(logs));
-
-      const webhookUrl = getSheet2Webhook();
-      if (webhookUrl) {
-        try {
-          await fetch(webhookUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              sheetName: 'Sheet 2',
-              name: entry.name,
-              suggestion: entry.message,
-              createdAt: entry.timestamp
-            })
-          });
-        } catch (_) {}
-      }
-
-      closeModal('feedbackModal');
-      showToast('تم حفظ وإرسال مقترحك إلى Sheet 2 بنجاح.');
-    }
-
-    // -----------------------------------------------------------------------
-    // 11. تهيئة التطبيق عند التحميل
-    // -----------------------------------------------------------------------
-    document.addEventListener('DOMContentLoaded', () => {
-      // ضمان وجود قائمة الأسماء العربية الـ ١٦ وتثبيت نقطة البداية إذا لم تكن موجودة
-      const names = getStoredNames();
-      getAnchorDayEpoch();
-      updateNamesCountBadges(names.length);
-      updateSoundUI();
-      updateHeaderReminderBadge();
-
-      const headerDateEl = document.getElementById('headerDateBadge');
-      if (headerDateEl) {
-        headerDateEl.textContent = getFormattedArabicPrayerDate();
-      }
-
-      renderDailyPrayerCard(names);
-      syncNamesFromGoogleSheet(false);
-      updateSocialPreviewBannerMeta();
-    });
-
-    // توليد صورة معاينة زمردية ذهبية باسم «تذكرني في دعائك» وتحديث وسم og:image
-    function updateSocialPreviewBannerMeta() {
-      try {
-        const ogMeta = document.getElementById('ogImageMeta');
-        if (!ogMeta) return;
-
-        const svgBanner = `
-          <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-            <defs>
-              <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#031d18"/>
-                <stop offset="50%" stop-color="#083b31"/>
-                <stop offset="100%" stop-color="#04241e"/>
-              </linearGradient>
-              <linearGradient id="gold" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#f9df8c"/>
-                <stop offset="50%" stop-color="#d4af37"/>
-                <stop offset="100%" stop-color="#9a771c"/>
-              </linearGradient>
-            </defs>
-            <rect width="1200" height="630" fill="url(#bg)"/>
-            <rect x="34" y="34" width="1132" height="562" rx="32" fill="none" stroke="url(#gold)" stroke-width="4"/>
-            <rect x="52" y="52" width="1096" height="526" rx="24" fill="none" stroke="rgba(243,210,122,0.35)" stroke-width="2" stroke-dasharray="10 8"/>
-            <text x="600" y="220" text-anchor="middle" fill="#f3d27a" font-size="34" font-family="Cairo, sans-serif" font-weight="700">✦ تأمين الملائكة • صندوق الأدعية اليومي ✦</text>
-            <text x="600" y="330" text-anchor="middle" fill="#fbf5e6" font-size="88" font-family="Amiri, serif" font-weight="700">تذكرني في دعائك</text>
-            <text x="600" y="420" text-anchor="middle" fill="#d9efe8" font-size="30" font-family="Cairo, sans-serif">دعاء بظهر الغيب لأخينا في المجموعة • ستة أبواب • اللهم آمين</text>
-          </svg>
-        `.trim();
-
-        ogMeta.setAttribute('content', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgBanner));
-      } catch (_) {}
-    }
-  </script>
-</body>
-</html>
+      const e
